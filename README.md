@@ -2,9 +2,9 @@
 基于Flutter的二次元死宅系个性化12306中国铁道客户端
 
 ## 界面预览
-<img width="300" height="652" alt="Screenshot_2026-12-13-02-23-30-882_com example ca" src="https://github.com/user-attachments/assets/13e369dd-8ae5-41c2-8650-2b6c3ed2db50" />
-<img width="300" height="652" alt="qq_pic_merged_1797100482068" src="https://github.com/user-attachments/assets/9d0c2864-85c9-43e0-a223-aa856a45a73c" />
-<img width="300" height="652" alt="Screenshot_2026-12-13-02-23-23-329_com example ca" src="https://github.com/user-attachments/assets/aa32b2c1-bf1b-41a9-bd6c-2e7d779970f9" />
+<img width="200" height="434" alt="Screenshot_2026-12-13-02-23-30-882_com example ca" src="https://github.com/user-attachments/assets/13e369dd-8ae5-41c2-8650-2b6c3ed2db50" />
+<img width="200" height="434" alt="qq_pic_merged_1797100482068" src="https://github.com/user-attachments/assets/9d0c2864-85c9-43e0-a223-aa856a45a73c" />
+<img width="200" height="434" alt="Screenshot_2026-12-13-02-23-23-329_com example ca" src="https://github.com/user-attachments/assets/aa32b2c1-bf1b-41a9-bd6c-2e7d779970f9" />
 
 ## 主要特色
 1、高度个性化的主题设置。
