@@ -2,7 +2,7 @@ import 'package:catcola/data/station.dart';
 import 'package:catcola/data/train.dart';
 import 'package:catcola/data/train_api.dart';
 import 'package:catcola/draw_surf/back_round.dart';
-import 'package:catcola/draw_surf/train_detail_page.dart';
+import 'package:catcola/draw_surf/ticket_purchase_page.dart';
 import 'package:catcola/draw_surf/train_style.dart';
 import 'package:catcola/theme/image_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +28,8 @@ class _TrainListPageState extends State<TrainListPage> {
   bool _loading = true;
   String? _error;
   List<Train> _trains = const <Train>[];
+  final Map<String, Map<String, String>> _prices =
+      <String, Map<String, String>>{};
 
   @override
   void initState() {
@@ -49,6 +51,10 @@ class _TrainListPageState extends State<TrainListPage> {
       if (!mounted) {
         return;
       }
+      await _loadPrices(result.trains);
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _trains = result.trains;
         _loading = false;
@@ -62,6 +68,36 @@ class _TrainListPageState extends State<TrainListPage> {
         _loading = false;
       });
     }
+  }
+
+  /// 在展示列表前并发查询票价（限制并发数），保证列表建立时已带价格，
+  /// 避免滚动时因价格陆续到达导致控件高度变化。
+  Future<void> _loadPrices(List<Train> trains) async {
+    if (trains.isEmpty) {
+      return;
+    }
+    const int concurrency = 6;
+    int index = 0;
+    Future<void> worker() async {
+      while (true) {
+        final int current = index++;
+        if (current >= trains.length) {
+          return;
+        }
+        final Train train = trains[current];
+        try {
+          final Map<String, String> prices =
+              await TrainApi.queryTicketPrice(train);
+          _prices[train.trainNo] = prices;
+        } catch (_) {
+          // 忽略单个车次票价失败。
+        }
+      }
+    }
+
+    final int workers =
+        trains.length < concurrency ? trains.length : concurrency;
+    await Future.wait(List<Future<void>>.generate(workers, (_) => worker()));
   }
 
   @override
@@ -168,10 +204,13 @@ class _TrainListPageState extends State<TrainListPage> {
         return GestureDetector(
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => TrainDetailPage(train: train),
+              builder: (_) => TicketPurchasePage(train: train),
             ),
           ),
-          child: _TrainCard(train: train),
+          child: _TrainCard(
+            train: train,
+            prices: _prices[train.trainNo] ?? const <String, String>{},
+          ),
         );
       },
     );
@@ -263,9 +302,13 @@ class _TrainListPageState extends State<TrainListPage> {
 
 /// 单个车次卡片。
 class _TrainCard extends StatelessWidget {
-  const _TrainCard({required this.train});
+  const _TrainCard({
+    required this.train,
+    this.prices = const <String, String>{},
+  });
 
   final Train train;
+  final Map<String, String> prices;
 
   @override
   Widget build(BuildContext context) {
@@ -448,6 +491,11 @@ class _TrainCard extends StatelessWidget {
     );
   }
 
+  String _priceSuffix(String label) {
+    final String? price = seatPrice(prices, label);
+    return price == null ? '' : ' $price';
+  }
+
   Widget _buildSeats() {
     if (train.seats.isEmpty) {
       return const Text(
@@ -466,7 +514,7 @@ class _TrainCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
-            '${entry.key} ${entry.value}',
+            '${entry.key} ${entry.value}${_priceSuffix(entry.key)}',
             style: const TextStyle(
               fontSize: 12,
               color: Color(0xFF374151),

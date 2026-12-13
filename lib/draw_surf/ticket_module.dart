@@ -33,7 +33,7 @@ class TicketModule extends StatelessWidget {
     if (!store.isLoggedIn) {
       return _TicketStatusCard(
         text: '登录12306账号后可使用票夹功能',
-        background: const Color.fromRGBO(255, 160, 160, 0.4),
+        background: const Color.fromRGBO(255, 160, 160, 0.8),
         imageAsset: 'assets/Picon3.png',
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const LoginPage()),
@@ -44,7 +44,7 @@ class TicketModule extends StatelessWidget {
     if (store.syncing) {
       return _TicketStatusCard(
         text: '正在同步票夹…',
-        background: const Color.fromRGBO(255, 160, 160, 0.4),
+        background: const Color.fromRGBO(255, 160, 160, 0.8),
         imageAsset: 'assets/Picon2.png',
         trailing: const SizedBox(
           width: 16,
@@ -58,7 +58,7 @@ class TicketModule extends StatelessWidget {
     if (store.sessionExpired) {
       return _TicketStatusCard(
         text: '登录已过期，点击重新登录',
-        background: const Color.fromRGBO(255, 160, 160, 0.4),
+        background: const Color.fromRGBO(255, 160, 160, 0.8),
         imageAsset: 'assets/Picon3.png',
         onTap: () async {
           TicketStore.instance.logout();
@@ -72,7 +72,7 @@ class TicketModule extends StatelessWidget {
     if (store.syncError != null) {
       return _TicketStatusCard(
         text: '车票同步失败，点击重试',
-        background: const Color.fromRGBO(255, 160, 160, 0.4),
+        background: const Color.fromRGBO(255, 160, 160, 0.8),
         imageAsset: 'assets/Picon2.png',
         onTap: store.syncTickets,
       );
@@ -82,7 +82,7 @@ class TicketModule extends StatelessWidget {
     if (ticket == null) {
       return _TicketStatusCard(
         text: '票夹内暂无车票哦。',
-        background: const Color.fromRGBO(255, 160, 160, 0.4),
+        background: const Color.fromRGBO(255, 160, 160, 0.8),
         imageAsset: 'assets/Picon2.png',
         onTap: () => _openWallet(context),
       );

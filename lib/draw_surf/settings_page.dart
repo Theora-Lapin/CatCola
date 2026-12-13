@@ -391,7 +391,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '版本 1.4.72_BLTS(KafuuVII)',
+                    '版本 1.5.10_BLTS(KafuuIIX)',
                     style: TextStyle(
                       fontSize: 12,
                       color: AppTheme.instance.themeColor,

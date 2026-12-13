@@ -13,27 +13,27 @@ class TrainStyle {
         : trainCode.substring(0, 1).toUpperCase();
     if (prefix == 'X' || prefix == 'G' || prefix == 'T' || prefix == 'K') {
       return const TrainStyle(
-        Color.fromRGBO(173, 216, 230, 0.4),
+        Color.fromRGBO(173, 216, 230, 0.8),
         'assets/Picon1.png',
       );
     } else if (prefix == 'D' || prefix == 'C' || prefix == 'S') {
       return const TrainStyle(
-        Color.fromRGBO(152, 223, 138, 0.4),
+        Color.fromRGBO(152, 223, 138, 0.8),
         'assets/Picon4.png',
       );
     } else if (prefix == 'N' || prefix == 'V' || prefix == 'Y') {
       return const TrainStyle(
-        Color.fromRGBO(255, 160, 160, 0.4),
+        Color.fromRGBO(255, 160, 160, 0.8),
         'assets/Picon2.png',
       );
     } else if (prefix == 'Z') {
       return const TrainStyle(
-        Color.fromRGBO(255, 160, 160, 0.4),
+        Color.fromRGBO(255, 160, 160, 0.8),
         'assets/Picon3.png',
       );
     }
     return const TrainStyle(
-      Color.fromRGBO(200, 200, 200, 0.4),
+      Color.fromRGBO(200, 200, 200, 0.8),
       null,
     );
   }

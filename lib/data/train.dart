@@ -12,10 +12,34 @@ class Train {
     required this.startDate,
     required this.dayOffset,
     required this.seats,
+    required this.secretStr,
+    required this.locationCode,
+    required this.trainNo,
+    required this.fromStationNo,
+    required this.toStationNo,
+    required this.seatTypes,
   });
 
   /// 车次，例如 G1010。
   final String trainCode;
+
+  /// 12306 余票结果中的 train_no（提交订单时使用）。
+  final String trainNo;
+
+  /// 12306 余票结果中的 secretStr（用于提交订单）。
+  final String secretStr;
+
+  /// 12306 余票结果中的 train_location（提交订单时使用）。
+  final String locationCode;
+
+  /// 出发站序号（查询票价时使用）。
+  final String fromStationNo;
+
+  /// 到达站序号（查询票价时使用）。
+  final String toStationNo;
+
+  /// 席别编码串（查询票价时使用）。
+  final String seatTypes;
 
   /// 出发站电报码。
   final String fromCode;
@@ -90,6 +114,12 @@ class Train {
       startDate: cell(13),
       dayOffset: _dayOffset(start, lishi, arrive),
       seats: seats,
+      secretStr: cell(0),
+      locationCode: cell(15),
+      trainNo: cell(2),
+      fromStationNo: cell(16),
+      toStationNo: cell(17),
+      seatTypes: cell(35),
     );
   }
 

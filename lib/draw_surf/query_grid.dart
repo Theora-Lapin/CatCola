@@ -25,7 +25,7 @@ class QueryGrid extends StatelessWidget {
                       aspectRatio: 1,
                       child: _QueryCard(
                         title: '车站车次查询',
-                        color: const Color.fromRGBO(255, 235, 156, 0.4),
+                        color: const Color.fromRGBO(255, 235, 156, 0.8),
                         imageAsset: 'assets/icon2.png',
                         onTap: () => _push(context, const StationTrainQueryPage()),
                       ),
@@ -37,7 +37,7 @@ class QueryGrid extends StatelessWidget {
                       aspectRatio: 1,
                       child: _QueryCard(
                         title: '车站大屏',
-                        color: const Color.fromRGBO(206, 170, 235, 0.4),
+                        color: const Color.fromRGBO(206, 170, 235, 0.8),
                         imageAsset: 'assets/icon3.png',
                         onTap: () => _push(context, const StationBoardPage()),
                       ),
@@ -53,7 +53,7 @@ class QueryGrid extends StatelessWidget {
                       aspectRatio: 1,
                       child: _QueryCard(
                         title: '车次查询',
-                        color: const Color.fromRGBO(230, 80, 170, 0.4),
+                        color: const Color.fromRGBO(230, 80, 170, 0.8),
                         imageAsset: 'assets/icon5.png',
                         onTap: () => _push(context, const TrainQueryPage()),
                       ),
@@ -65,7 +65,7 @@ class QueryGrid extends StatelessWidget {
                       aspectRatio: 1,
                       child: _QueryCard(
                         title: '正晚点查询',
-                        color: const Color.fromRGBO(80, 140, 230, 0.4),
+                        color: const Color.fromRGBO(80, 140, 230, 0.8),
                         imageAsset: 'assets/icon4.png',
                         onTap: () => _push(context, const PunctualityPage()),
                       ),

@@ -152,7 +152,7 @@ class TicketWalletPage extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 24),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: const Color.fromRGBO(255, 160, 160, 0.4),
+          color: const Color.fromRGBO(255, 160, 160, 0.8),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
